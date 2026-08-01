@@ -1,0 +1,637 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html, body {
+    overflow-x: hidden;
+    width: 100%;
+    position: relative;
+  }
+
+  body {
+    min-height: 100vh;
+  }
+
+  #root {
+    overflow-x: hidden;
+    width: 100%;
+  }
+}
+
+@layer components {
+  .luxury-input {
+    position: relative;
+    background: white;
+    border-radius: 12px;
+  }
+  
+  .luxury-input:focus-within {
+    box-shadow: 0 0 0 2px rgba(20, 184, 166, 0.3);
+  }
+  
+  .luxury-button {
+    background: white;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+  }
+  
+  .luxury-button:hover {
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+  }
+  
+  @keyframes rotate-border {
+    0% {
+      transform: rotate(0deg);
+    }
+    100% {
+      transform: rotate(360deg);
+    }
+  }
+
+  .animated-form-border {
+    position: relative;
+    overflow: hidden;
+  }
+  
+  .animated-form-border::before {
+    content: '';
+    position: absolute;
+    inset: -3px;
+    padding: 3px;
+    border-radius: 28px;
+    background: conic-gradient(from 0deg, 
+      transparent 0deg, 
+      #d1d5db 30deg, 
+      #9ca3af 60deg, 
+      #6b7280 90deg, 
+      #4b5563 120deg,
+      transparent 150deg, 
+      #d1d5db 180deg,
+      #9ca3af 210deg, 
+      #6b7280 240deg, 
+      #4b5563 270deg,
+      transparent 300deg,
+      #d1d5db 330deg,
+      transparent 360deg);
+    animation: rotate-form-border 4s linear infinite;
+    z-index: -1;
+    mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    mask-composite: xor;
+    opacity: 0.7;
+  }
+  
+  @keyframes rotate-form-border {
+    0% {
+      transform: rotate(0deg);
+    }
+    100% {
+      transform: rotate(360deg);
+    }
+  }
+
+  .playful-icon {
+    animation: playful-rotate 3s ease-in-out infinite;
+  }
+
+  @keyframes tiny-bounce {
+    0%, 20%, 50%, 80%, 100% {
+      transform: translateY(0);
+    }
+    40% {
+      transform: translateY(-4px);
+    }
+    60% {
+      transform: translateY(-2px);
+    }
+  }
+
+  @keyframes playful-rotate {
+    0%, 100% {
+      transform: rotate(0deg) scale(1);
+    }
+    25% {
+      transform: rotate(8deg) scale(1.05);
+    }
+    75% {
+      transform: rotate(-8deg) scale(1.05);
+    }
+  }
+
+  .bounce-icon {
+    animation: tiny-bounce 2s ease-in-out infinite;
+  }
+
+  .slide-left-icon {
+    animation: slide-left-slow 4s ease-in-out infinite;
+  }
+
+  .rotate-icon {
+    animation: rotate-slow 6s linear infinite;
+  }
+
+  @keyframes slide-left-slow {
+    0%, 100% {
+      transform: translateX(0);
+    }
+    50% {
+      transform: translateX(-8px);
+    }
+  }
+
+  @keyframes rotate-slow {
+    0% {
+      transform: rotate(0deg);
+    }
+    100% {
+      transform: rotate(-360deg);
+    }
+  }
+
+  .rotate-left-icon {
+    animation: rotate-left-slow 8s linear infinite;
+  }
+
+  @keyframes rotate-left-slow {
+    0% {
+      transform: rotate(0deg);
+    }
+    100% {
+      transform: rotate(-360deg);
+    }
+  }
+
+  .animate-pulse-slow {
+    animation: pulse-slow 4s ease-in-out infinite;
+  }
+
+  /* New fade-in-up animation */
+  .fade-in-up {
+    animation: fadeInUp 0.8s ease-out forwards;
+    opacity: 0;
+    transform: translateY(30px);
+  }
+
+  .fade-in-up-delay-1 {
+    animation: fadeInUp 0.8s ease-out 0.2s forwards;
+    opacity: 0;
+    transform: translateY(30px);
+  }
+
+  .fade-in-up-delay-2 {
+    animation: fadeInUp 0.8s ease-out 0.4s forwards;
+    opacity: 0;
+    transform: translateY(30px);
+  }
+
+  @keyframes fadeInUp {
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  /* Enhanced glass morphism effect */
+  .glass-morphism {
+    background: rgba(255, 255, 255, 0.4);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+  }
+
+  /* Premium card styling */
+  .premium-card {
+    background: linear-gradient(145deg, #ffffff 0%, #f8fafc 100%);
+    box-shadow: 
+      0 20px 25px -5px rgba(0, 0, 0, 0.1),
+      0 10px 10px -5px rgba(0, 0, 0, 0.04),
+      inset 0 1px 0 rgba(255, 255, 255, 0.6);
+    border: 1px solid rgba(226, 232, 240, 0.8);
+  }
+
+  .premium-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 
+      0 32px 64px -12px rgba(0, 0, 0, 0.15),
+      0 20px 25px -5px rgba(0, 0, 0, 0.1),
+      inset 0 1px 0 rgba(255, 255, 255, 0.6);
+  }
+
+  @keyframes pulse-slow {
+    0%, 100% {
+      opacity: 1;
+    }
+    50% {
+      opacity: 0.9;
+    }
+  }
+
+  /* Carousel Styles */
+  .carousel-container {
+    position: relative;
+    overflow: hidden;
+  }
+  
+  .carousel-track {
+    display: flex;
+    transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  
+  .carousel-slide {
+    flex: 0 0 auto;
+    padding: 0 12px;
+  }
+  
+  @media (max-width: 640px) {
+    .carousel-slide {
+      width: 100%;
+    }
+  }
+  
+  @media (min-width: 641px) and (max-width: 1024px) {
+    .carousel-slide {
+      width: 50%;
+    }
+  }
+  
+  @media (min-width: 1025px) {
+    .carousel-slide {
+      width: 33.333%;
+    }
+  }
+  
+  /* Smooth hover pause animation */
+  .carousel-paused .carousel-track {
+    animation-play-state: paused;
+  }
+  
+  /* Auto-rotation progress indicator */
+  .auto-progress {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    height: 2px;
+    background: linear-gradient(90deg, #4ECDC4, #3DB5AC);
+    animation: progress 3s linear infinite;
+    border-radius: 0 0 12px 12px;
+  }
+  
+  .auto-progress.paused {
+    animation-play-state: paused;
+  }
+  
+  @keyframes progress {
+    0% {
+      width: 0%;
+    }
+    100% {
+      width: 100%;
+    }
+  }
+  
+  /* Focus styles for accessibility */
+  .carousel-nav:focus {
+    outline: 2px solid white;
+    outline-offset: 2px;
+  }
+  
+  .carousel-dot:focus {
+    outline: 2px solid white;
+    outline-offset: 2px;
+  }
+  /* Mobile date input fixes */
+  @media (max-width: 640px) {
+    /* Ensure main containers are properly contained */
+    body, #root {
+      overflow-x: hidden !important;
+      max-width: 100vw !important;
+    }
+
+    /* Ensure wide containers don't overflow */
+    .max-w-7xl, .container {
+      max-width: 100% !important;
+      overflow-x: hidden !important;
+    }
+
+    /* Ensure grid layouts don't cause overflow */
+    .grid {
+      overflow-x: hidden !important;
+    }
+
+    /* Disable problematic animations only */
+    .fade-in-up, .fade-in-up-delay-1, .fade-in-up-delay-2,
+    section, div[class*="absolute"], div[class*="fixed"] {
+      animation: none !important;
+    }
+
+    /* Enable hardware acceleration for better performance */
+    img, video {
+      will-change: auto;
+      transform: translateZ(0);
+      -webkit-transform: translateZ(0);
+    }
+
+    /* Ensure Orb never blocks touch events on mobile */
+    .orb-container, .orb-container * {
+      pointer-events: none !important;
+      touch-action: none !important;
+    }
+
+    .fade-in-up, .fade-in-up-delay-1, .fade-in-up-delay-2 {
+      opacity: 1 !important;
+      transform: none !important;
+    }
+
+    /* Interactive elements - keep functional, restore some styling */
+    button, input, select, textarea {
+      pointer-events: auto !important;
+      touch-action: manipulation !important;
+      transform: none !important;
+      position: static !important;
+      -webkit-tap-highlight-color: rgba(14, 116, 144, 0.3) !important;
+      cursor: pointer !important;
+      user-select: auto !important;
+      -webkit-user-select: auto !important;
+      -webkit-user-modify: read-write !important;
+      user-modify: read-write !important;
+    }
+
+    /* Ensure buttons have proper styling */
+    button {
+      transition: background-color 0.2s ease, transform 0.1s ease !important;
+    }
+
+    button:active {
+      transform: scale(0.98) !important;
+    }
+
+    /* Make labels and ALL icons completely non-interactive but visible */
+    label {
+      pointer-events: none !important;
+      user-select: none !important;
+      -webkit-user-select: none !important;
+      touch-action: none !important;
+      opacity: 1 !important;
+    }
+
+    /* White labels only on dark backgrounds (Hero section) */
+    section.bg-slate-950 label,
+    .bg-slate-950 label {
+      color: white !important;
+      font-weight: 600 !important;
+    }
+
+    svg, .lucide, i {
+      pointer-events: none !important;
+      user-select: none !important;
+      -webkit-user-select: none !important;
+      touch-action: none !important;
+      opacity: 1 !important;
+    }
+
+    /* Form styling - solid background on mobile for better performance */
+    section.bg-slate-950 form,
+    .bg-slate-950 form {
+      position: static !important;
+      pointer-events: auto !important;
+      transform: none !important;
+      isolation: auto !important;
+      padding: 24px !important;
+      border-radius: 24px !important;
+      /* Use solid background on mobile for better performance */
+      background: rgba(30, 41, 59, 0.95) !important;
+    }
+
+    /* Regular forms on light backgrounds - don't override styling */
+    .bg-gray-50 form,
+    .bg-white form {
+      pointer-events: auto !important;
+      position: static !important;
+    }
+
+    /* Make selects properly sized for mobile */
+    select {
+      -webkit-appearance: menulist !important;
+      appearance: menulist !important;
+      min-height: 56px !important;
+      font-size: 16px !important;
+      padding: 14px 44px 14px 48px !important;
+      line-height: 1.5 !important;
+      background-color: white !important;
+      color: #1f2937 !important;
+      border: 1px solid #e5e7eb !important;
+      border-radius: 12px !important;
+    }
+
+    /* Remove transforms from ALL containers except third-party widgets */
+    section:not(.elfsight-section), main, header {
+      transform: none !important;
+    }
+    div:not([class*="elfsight"]):not([class*="eapps"]) {
+      transform: none !important;
+    }
+
+    /* CRITICAL: Hide menu prelayers that block everything on mobile */
+    .sm-prelayers, .sm-prelayer {
+      display: none !important;
+      visibility: hidden !important;
+      opacity: 0 !important;
+      pointer-events: none !important;
+    }
+
+    /* Ensure closed menu wrapper doesn't block content */
+    .staggered-menu-wrapper:not([data-open]) {
+      pointer-events: none !important;
+    }
+
+    .staggered-menu-wrapper:not([data-open]) * {
+      pointer-events: none !important;
+    }
+
+    .staggered-menu-wrapper:not([data-open]) .sm-toggle,
+    .staggered-menu-wrapper:not([data-open]) .sm-logo,
+    .staggered-menu-wrapper:not([data-open]) .sm-logo * {
+      pointer-events: auto !important;
+    }
+
+    input[type="tel"],
+    input[type="text"],
+    input[type="email"],
+    textarea {
+      -webkit-user-select: text !important;
+      user-select: text !important;
+      -webkit-user-modify: read-write-plaintext-only !important;
+    }
+
+    input[type="date"] {
+      -webkit-appearance: none;
+      -moz-appearance: none;
+      appearance: none;
+      position: relative;
+      background: white;
+      color: #1f2937;
+      font-size: 16px !important;
+      line-height: 1.5;
+      padding: 32px 24px 20px 56px !important;
+      height: 64px !important;
+      border-radius: 12px !important;
+      border: 2px solid #d1d5db !important;
+      box-sizing: border-box !important;
+    }
+    
+    input[type="date"]::-webkit-calendar-picker-indicator {
+      position: absolute;
+      right: 16px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 20px;
+      height: 20px;
+      cursor: pointer;
+      opacity: 1;
+      background: transparent;
+      z-index: 20;
+    }
+    
+    /* Hide the placeholder when date is selected on mobile */
+    input[type="date"]:not(:placeholder-shown) + div {
+      display: none;
+    }
+    
+    input[type="date"]::-webkit-inner-spin-button,
+    input[type="date"]::-webkit-clear-button {
+      -webkit-appearance: none;
+      display: none;
+    }
+    
+    input[type="date"]::-moz-focus-inner {
+      border: 0;
+    }
+    
+    /* Ensure text is visible and properly positioned */
+    input[type="date"]:not(:placeholder-shown) {
+      color: #1f2937 !important;
+      background: white !important;
+      padding-top: 20px !important;
+    }
+    
+    /* Force visibility of date value on mobile */
+    input[type="date"]:valid {
+      color: #1f2937 !important;
+      background: white !important;
+      padding-top: 20px !important;
+    }
+    
+    /* Additional mobile-specific fixes */
+    input[type="date"]:focus {
+      outline: none !important;
+      border-color: #fbbf24 !important;
+      box-shadow: 0 0 0 2px rgba(251, 191, 36, 0.2) !important;
+      padding-top: 20px !important;
+    }
+    
+    /* When date is selected, reduce top padding and hide format label */
+    input[type="date"]:valid ~ .absolute.top-2,
+    input[type="date"]:not(:invalid):not(:placeholder-shown) ~ .absolute.top-2 {
+      display: none;
+    }
+  }
+
+  /* Success Modal Animations */
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+
+  @keyframes scaleIn {
+    from {
+      transform: scale(0.9);
+      opacity: 0;
+    }
+    to {
+      transform: scale(1);
+      opacity: 1;
+    }
+  }
+
+  @keyframes checkmark {
+    0% {
+      transform: scale(0) rotate(-45deg);
+      opacity: 0;
+    }
+    50% {
+      transform: scale(1.2) rotate(0deg);
+    }
+    100% {
+      transform: scale(1) rotate(0deg);
+      opacity: 1;
+    }
+  }
+
+  .animate-fadeIn {
+    animation: fadeIn 0.3s ease-out;
+  }
+
+  .animate-scaleIn {
+    animation: scaleIn 0.4s ease-out;
+  }
+
+  .animate-checkmark {
+    animation: checkmark 0.5s ease-out;
+  }
+
+  /* Print Styles for Order Summary Modal */
+  @media print {
+    body * {
+      visibility: hidden;
+    }
+
+    .print\:overflow-visible,
+    .print\:overflow-visible * {
+      visibility: visible;
+    }
+
+    .print\:overflow-visible {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 100%;
+      background: white;
+    }
+
+    .print\:hidden {
+      display: none !important;
+    }
+
+    .print\:block {
+      display: block !important;
+    }
+
+    .print\:shadow-none {
+      box-shadow: none !important;
+    }
+
+    .print\:max-w-full {
+      max-width: 100% !important;
+    }
+
+    .print\:py-6 {
+      padding-top: 1.5rem !important;
+      padding-bottom: 1.5rem !important;
+    }
+
+    /* Ensure proper page breaks */
+    .print\:overflow-visible {
+      page-break-inside: avoid;
+    }
+
+    /* Ensure colors are visible in print */
+    * {
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+  }
+}

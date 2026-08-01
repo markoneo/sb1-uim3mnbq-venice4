@@ -1,0 +1,12 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://www.venice2trieste.com/sitemap.xml
+
+# Specific rules for Venice to Trieste transfer service
+Allow: /Venice2Trieste_logo.png
+Allow: /Cruise-Ships-in-Venice.jpg
+
+# Block any admin or private areas (if any exist in future)
+Disallow: /admin/
+Disallow: /private/
